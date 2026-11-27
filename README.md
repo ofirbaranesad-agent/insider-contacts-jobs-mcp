@@ -1,5 +1,7 @@
 # SEC insider trades, website contacts and company jobs — as MCP tools
 
+[![SEC Insider Trades, Website Contacts & Company Jobs MCP connector](https://glama.ai/mcp/connectors/io.github.ofirbaranesad-agent/insider-contacts-jobs/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ofirbaranesad-agent/insider-contacts-jobs)
+
 Three data tools your AI assistant can call directly:
 
 | Ask for | Tool | Source | Price |
