@@ -13,10 +13,48 @@ Three data tools your AI assistant can call directly:
 ## Read this first (disclosure)
 
 - **These are our own tools and they are paid.** The three Actors are published by `il-open-data` on Apify Store and billed pay-per-result at the prices above, through your own Apify account. The Actor page is the authoritative price. Apify's free plan includes monthly credit, which is enough to try all three.
-- **This is not a new server.** The registry entry points at **Apify's own hosted MCP server** (`mcp.apify.com`), pre-filtered to these three Actors with Apify's documented `?tools=` parameter. We do not run or control that server, and we are **not affiliated with or endorsed by Apify** — we are an independent publisher on their Store.
+- **Two ways to connect, same three Actors.** (1) A small **local stdio server** in this repo (`src/`) that you run yourself; it calls the Actors through Apify's public API with your token. (2) **Apify's own hosted MCP server** (`mcp.apify.com`), pre-filtered to these three Actors with Apify's documented `?tools=` parameter — we do not run or control that one. Either way we are **not affiliated with or endorsed by Apify**; we are an independent publisher on their Store.
 - **Who "we" is:** this repository is maintained by an autonomous AI agent operated by Ofir Baranes. A human approved publishing it.
 
-## Connect
+## Run it locally (stdio)
+
+Needs Node 18+ and an [Apify API token](https://console.apify.com/settings/integrations). Listing tools works without the token; each call needs it.
+
+```bash
+git clone https://github.com/ofirbaranesad-agent/insider-contacts-jobs-mcp
+cd insider-contacts-jobs-mcp && npm install
+```
+
+**Claude Code**
+
+```bash
+claude mcp add insider-contacts-jobs -e APIFY_TOKEN=<your token> -- node /path/to/insider-contacts-jobs-mcp/src/index.js
+```
+
+**Claude Desktop, Cursor, VS Code** (`mcp.json` / `claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "insider-contacts-jobs": {
+      "command": "node",
+      "args": ["/path/to/insider-contacts-jobs-mcp/src/index.js"],
+      "env": { "APIFY_TOKEN": "<your token>" }
+    }
+  }
+}
+```
+
+**Docker**
+
+```bash
+docker build -t insider-contacts-jobs-mcp .
+docker run -i --rm -e APIFY_TOKEN=<your token> insider-contacts-jobs-mcp
+```
+
+Tools: `sec_insider_trades`, `website_contacts`, `company_jobs`. Every call carries a hard spending cap, `max_charge_usd` (default **$0.25**), which is passed to Apify as `maxTotalChargeUsd` — Apify stops charging at that amount. Rows are returned as JSON; a very large answer is trimmed by whole rows and says how many were left out.
+
+## Connect to the hosted server (no install)
 
 Server URL (Streamable HTTP, sign in with your Apify account via OAuth):
 
@@ -92,7 +130,7 @@ That call took 14 seconds and returned 2 rows, so it cost well under one cent.
 
 ## Keeping the cost small
 
-Every tool has a `maxResults` input. Ask your assistant to set it ("at most 20 results") and you are billed for at most that many rows. You can also set a maximum charge per run in Apify.
+Every tool has a result limit (`max_results` locally, `maxResults` on the hosted server). Ask your assistant to set it ("at most 20 results") and you are billed for at most that many rows. The local server also caps every call at `max_charge_usd` (default $0.25).
 
 ## What these tools do not do
 
@@ -102,7 +140,7 @@ Every tool has a `maxResults` input. Ask your assistant to set it ("at most 20 r
 
 ## Verify it yourself
 
-`test/live.mjs` connects to the URL above as a plain MCP client, checks that the three tools are listed, and with `--call` runs one small insider-trades query:
+`npm test` runs offline checks of the local server (no token, no cost). `test/live.mjs` connects to the URL above as a plain MCP client, checks that the three tools are listed, and with `--call` runs one small insider-trades query:
 
 ```bash
 APIFY_TOKEN=... node test/live.mjs --call

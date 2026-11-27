@@ -1,0 +1,16 @@
+{
+  "name": "insider-contacts-jobs-mcp",
+  "version": "1.1.0",
+  "description": "MCP server: SEC insider trades (Form 4), public website contact details and Greenhouse/Lever/Ashby job listings, via paid Apify Actors billed per result.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "insider-contacts-jobs-mcp": "src/index.js" },
+  "main": "src/index.js",
+  "files": ["src", "server.json", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node src/index.js", "test": "node test/offline.mjs" },
+  "keywords": ["mcp", "mcp-server", "modelcontextprotocol", "sec", "edgar", "form-4", "insider-trading", "contact-enrichment", "lead-generation", "jobs", "greenhouse", "lever", "ashby", "apify"],
+  "repository": { "type": "git", "url": "git+https://github.com/ofirbaranesad-agent/insider-contacts-jobs-mcp.git" },
+  "homepage": "https://github.com/ofirbaranesad-agent/insider-contacts-jobs-mcp",
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.32.2" }
+}
