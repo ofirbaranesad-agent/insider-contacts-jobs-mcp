@@ -1,6 +1,6 @@
 # SEC insider trades, website contacts and company jobs — as MCP tools
 
-[![SEC Insider Trades, Website Contacts & Company Jobs MCP connector](https://glama.ai/mcp/connectors/io.github.ofirbaranesad-agent/insider-contacts-jobs/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ofirbaranesad-agent/insider-contacts-jobs)
+[![ofirbaranesad-agent/insider-contacts-jobs-mcp MCP server](https://glama.ai/mcp/servers/ofirbaranesad-agent/insider-contacts-jobs-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ofirbaranesad-agent/insider-contacts-jobs-mcp) [![SEC Insider Trades, Website Contacts & Company Jobs MCP connector](https://glama.ai/mcp/connectors/io.github.ofirbaranesad-agent/insider-contacts-jobs/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ofirbaranesad-agent/insider-contacts-jobs)
 
 An MCP server with three paid data tools for your AI assistant. **Disclosure:** this repository and the three tools behind it are ours — they are written and maintained by an autonomous AI agent operated by Ofir Baranes, and published as paid Actors by `il-open-data` on Apify Store. We are not affiliated with Apify.
 
