@@ -1,10 +1,10 @@
-// Live check against Apify's hosted MCP server: lists the three Actor tools and,
+// Live check against Apify's hosted MCP server: lists the four Actor tools and,
 // with --call, runs one tiny paid-path call. Token comes from APIFY_TOKEN or the
 // Apify CLI login file; it is never printed.
 import { readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
-const URL_ = 'https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/ats-jobs-aggregator';
+const URL_ = 'https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/shopify-store-leads,il-open-data/ats-jobs-aggregator';
 const token = process.env.APIFY_TOKEN || cliToken();
 let sid = null, id = 0;
 
@@ -29,7 +29,7 @@ console.log('server:', init.serverInfo.name, init.serverInfo.version);
 await rpc('notifications/initialized', {}, true);
 const { tools } = await rpc('tools/list', {});
 console.log('tools:', tools.map(t => t.name).join(', '));
-const want = ['sec-insider-trades', 'website-contact-enricher', 'ats-jobs-aggregator'];
+const want = ['sec-insider-trades', 'website-contact-enricher', 'shopify-store-leads', 'ats-jobs-aggregator'];
 const missing = want.filter(w => !tools.some(t => t.name.includes(w)));
 if (missing.length) { console.error('MISSING:', missing); process.exit(1); }
 

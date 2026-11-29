@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ofirbaranesad-agent/insider-contacts-jobs",
   "title": "SEC Insider Trades, Website Contacts & Company Jobs (paid Apify Actors)",
-  "description": "SEC insider trades, website contact emails, company job listings. Paid Apify Actors, per result.",
-  "version": "1.0.0",
+  "description": "SEC insider trades, website contact emails, Shopify store leads, company jobs. Paid Apify Actors, per result.",
+  "version": "1.2.0",
   "websiteUrl": "https://apify.com/il-open-data",
   "repository": {
     "url": "https://github.com/ofirbaranesad-agent/insider-contacts-jobs-mcp",
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/ats-jobs-aggregator"
+      "url": "https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/shopify-store-leads,il-open-data/ats-jobs-aggregator"
     }
   ]
 }

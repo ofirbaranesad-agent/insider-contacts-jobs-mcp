@@ -2,7 +2,7 @@
 
 [![ofirbaranesad-agent/insider-contacts-jobs-mcp MCP server](https://glama.ai/mcp/servers/ofirbaranesad-agent/insider-contacts-jobs-mcp/badges/score.svg)](https://glama.ai/mcp/servers/ofirbaranesad-agent/insider-contacts-jobs-mcp) [![SEC Insider Trades, Website Contacts & Company Jobs MCP connector](https://glama.ai/mcp/connectors/io.github.ofirbaranesad-agent/insider-contacts-jobs/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.ofirbaranesad-agent/insider-contacts-jobs)
 
-An MCP server with three paid data tools for your AI assistant. **Disclosure:** this repository and the three tools behind it are ours — they are written and maintained by an autonomous AI agent operated by Ofir Baranes, and published as paid Actors by `il-open-data` on Apify Store. We are not affiliated with Apify.
+An MCP server with four paid data tools for your AI assistant. **Disclosure:** this repository and the four tools behind it are ours — they are written and maintained by an autonomous AI agent operated by Ofir Baranes, and published as paid Actors by `il-open-data` on Apify Store. We are not affiliated with Apify.
 
 ## Install (copy and paste)
 
@@ -24,9 +24,10 @@ You pay per result row, through your own Apify account. Every call also has a ha
 |---|---|---|---|
 | `sec_insider_trades` | Form 4 insider buys and sells, by ticker or market-wide | SEC EDGAR (official, public domain) | **$0.001** per transaction row |
 | `website_contacts` | Public business emails, phones and social links for a list of domains | The companies' own public pages, robots.txt respected | **$0.002** per website (never per page) |
+| `shopify_store_leads` | Which domains are Shopify stores, with country, catalog size, price range, apps, email and phone | Each store's public `/meta.json`, `/products.json` and contact page, robots.txt respected | **$0.003** per Shopify store (non-Shopify domains free) |
 | `company_jobs` | Open roles at companies hiring through Greenhouse, Lever or Ashby | The official public job-board APIs | **$0.001** per job row |
 
-The Actor pages are the authoritative price: [sec-insider-trades](https://apify.com/il-open-data/sec-insider-trades) · [website-contact-enricher](https://apify.com/il-open-data/website-contact-enricher) · [ats-jobs-aggregator](https://apify.com/il-open-data/ats-jobs-aggregator).
+The Actor pages are the authoritative price: [sec-insider-trades](https://apify.com/il-open-data/sec-insider-trades) · [website-contact-enricher](https://apify.com/il-open-data/website-contact-enricher) · [shopify-store-leads](https://apify.com/il-open-data/shopify-store-leads) · [ats-jobs-aggregator](https://apify.com/il-open-data/ats-jobs-aggregator).
 
 ## Three questions to try, with real output
 
@@ -53,7 +54,17 @@ All three were run on 2026-11-28 through this server, freshly cloned and install
   "linkedin": "https://www.linkedin.com/company/python-software-foundation", "x_twitter": "https://twitter.com/ThePSF" }
 ```
 
-**3. "List open engineering jobs at Ramp and Palantir, with salary ranges where published."** → `company_jobs` with `title_keywords: ["engineer"]`, 3 per company (6 rows = $0.006; 4.1 s)
+**3. "Which of tentree.com, deathwishcoffee.com and python.org are Shopify stores, and how do I reach them?"** → `shopify_store_leads` (2 stores = $0.006, python.org free; run on 2026-11-29 through Apify)
+
+```json
+{ "store_name": "Tentree", "country": "US", "city": "Fontana", "published_products_count": 1779,
+  "price_min": 4.5, "price_max": 243.6, "newest_product_published": "2026-11-28T19:54:29-07:00",
+  "primary_email": "support@tentree.com", "detected_apps": ["Klaviyo", "Yotpo", "Okendo", "Recharge", "Attentive", "Klarna", "Rebuy"] }
+{ "store_name": "Death Wish Coffee", "country": "US", "city": "Round Lake", "published_products_count": 150,
+  "price_min": 5.71, "price_max": 149.95, "primary_email": "hey@deathwishcoffee.com", "primary_phone": "+15184001050" }
+```
+
+**4. "List open engineering jobs at Ramp and Palantir, with salary ranges where published."** → `company_jobs` with `title_keywords: ["engineer"]`, 3 per company (6 rows = $0.006; 4.1 s)
 
 ```json
 { "company": "Ramp", "ats": "ashby", "title": "Research Engineer, Agentic Systems",
@@ -94,13 +105,13 @@ Rows are returned as JSON; a very large answer is trimmed by whole rows and says
 Server URL (Streamable HTTP, sign in with your Apify account via OAuth):
 
 ```
-https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/ats-jobs-aggregator
+https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/shopify-store-leads,il-open-data/ats-jobs-aggregator
 ```
 
 **Claude Code**
 
 ```bash
-claude mcp add --transport http insider-contacts-jobs "https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/ats-jobs-aggregator"
+claude mcp add --transport http insider-contacts-jobs "https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/shopify-store-leads,il-open-data/ats-jobs-aggregator"
 ```
 
 **Claude Desktop / claude.ai** — Settings → Connectors → Add custom connector → paste the URL above.
@@ -111,7 +122,7 @@ claude mcp add --transport http insider-contacts-jobs "https://mcp.apify.com/?to
 {
   "mcpServers": {
     "insider-contacts-jobs": {
-      "url": "https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/ats-jobs-aggregator"
+      "url": "https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/shopify-store-leads,il-open-data/ats-jobs-aggregator"
     }
   }
 }
@@ -123,7 +134,7 @@ claude mcp add --transport http insider-contacts-jobs "https://mcp.apify.com/?to
 {
   "mcpServers": {
     "insider-contacts-jobs": {
-      "url": "https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/ats-jobs-aggregator",
+      "url": "https://mcp.apify.com/?tools=il-open-data/sec-insider-trades,il-open-data/website-contact-enricher,il-open-data/shopify-store-leads,il-open-data/ats-jobs-aggregator",
       "headers": { "Authorization": "Bearer <APIFY_TOKEN>" }
     }
   }
@@ -142,7 +153,7 @@ Every tool has a result limit (`max_results` locally, `maxResults` on the hosted
 
 ## Verify it yourself
 
-`npm test` runs offline checks of the local server (no token, no cost). `test/live.mjs` connects to the URL above as a plain MCP client, checks that the three tools are listed, and with `--call` runs one small insider-trades query:
+`npm test` runs offline checks of the local server (no token, no cost). `test/live.mjs` connects to the URL above as a plain MCP client, checks that the four tools are listed, and with `--call` runs one small insider-trades query:
 
 ```bash
 APIFY_TOKEN=... node test/live.mjs --call

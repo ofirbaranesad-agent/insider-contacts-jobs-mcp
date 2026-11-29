@@ -9,7 +9,7 @@ const env = { ...process.env }; delete env.APIFY_TOKEN;
 const client = new Client({ name: 'offline-test', version: '0' });
 await client.connect(new StdioClientTransport({ command: 'node', args: ['src/index.js'], env }));
 const { tools } = await client.listTools();
-assert.deepEqual(tools.map((t) => t.name), ['sec_insider_trades', 'website_contacts', 'company_jobs']);
+assert.deepEqual(tools.map((t) => t.name), ['sec_insider_trades', 'website_contacts', 'shopify_store_leads', 'company_jobs']);
 assert.ok(tools.every((t) => !('actor' in t) && !('toInput' in t)), 'routing fields leaked into tools/list');
 const r = await client.callTool({ name: 'website_contacts', arguments: { websites: ['ghost.org'] } });
 assert.equal(r.isError, true); assert.match(r.content[0].text, /APIFY_TOKEN is not set/);
@@ -32,6 +32,15 @@ assert.equal(called.init.headers.authorization, 'Bearer t');
 assert.equal(JSON.parse(ok.content[0].text).rows, 1);
 await handleTool('sec_insider_trades', {}, { token: 't', fetchImpl: spy });
 assert.equal(JSON.parse(called.init.body).mode, 'latest');
+
+// Shopify tool: domains map to the Actor input, maxItems = number of domains.
+await handleTool('shopify_store_leads', { domains: ['tentree.com', 'python.org'], max_charge_usd: 0.02 }, { token: 't', fetchImpl: spy });
+const su = new URL(called.url);
+assert.equal(su.pathname, '/v2/acts/il-open-data~shopify-store-leads/run-sync-get-dataset-items');
+assert.equal(su.searchParams.get('maxItems'), '2');
+assert.deepEqual(JSON.parse(called.init.body), { domains: ['tentree.com', 'python.org'], includeContacts: true, maxResults: 2 });
+called = false;
+assert.equal((await handleTool('shopify_store_leads', { domains: [] }, { token: 't', fetchImpl: spy })).isError, true); assert.equal(called, false);
 
 // Apify error surfaces with its message.
 const e = await handleTool('website_contacts', { websites: ['x.com'] }, { token: 't', fetchImpl: async () => new Response('{"error":{"message":"User was not found or authentication token is not valid"}}', { status: 401 }) });

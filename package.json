@@ -1,7 +1,7 @@
 {
   "name": "insider-contacts-jobs-mcp",
-  "version": "1.1.0",
-  "description": "MCP server: SEC insider trades (Form 4), public website contact details and Greenhouse/Lever/Ashby job listings, via paid Apify Actors billed per result.",
+  "version": "1.2.0",
+  "description": "MCP server: SEC insider trades (Form 4), public website contact details, Shopify store leads and Greenhouse/Lever/Ashby job listings, via paid Apify Actors billed per result.",
   "license": "MIT",
   "type": "module",
   "bin": { "insider-contacts-jobs-mcp": "src/index.js" },

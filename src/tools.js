@@ -7,12 +7,12 @@
  * Store) and are billed per result to the caller's own Apify account.
  */
 
-export const SERVER_INFO = { name: 'insider-contacts-jobs-mcp', version: '1.1.0' };
+export const SERVER_INFO = { name: 'insider-contacts-jobs-mcp', version: '1.2.0' };
 
 export const INSTRUCTIONS =
-  'Three paid data tools. Each call runs an Apify Actor on the user\'s own Apify account ' +
+  'Four paid data tools. Each call runs an Apify Actor on the user\'s own Apify account ' +
   '(APIFY_TOKEN) and is billed per returned row: SEC insider trades $0.001/row, website ' +
-  'contacts $0.002/website, company jobs $0.001/row. Keep max_results small unless the user ' +
+  'contacts $0.002/website, Shopify store leads $0.003/store (non-Shopify domains free), company jobs $0.001/row. Keep max_results small unless the user ' +
   'asked for more. Every call is capped by max_charge_usd (default 0.25).';
 
 const API = 'https://api.apify.com/v2';
@@ -83,6 +83,31 @@ export const TOOLS = [
       maxResults: a.websites.length,
     }),
     maxItems: (a) => a.websites.length,
+  },
+  {
+    name: 'shopify_store_leads',
+    description:
+      'Which domains in a list are Shopify stores, and for each store: name, country, city, currency, product and ' +
+      'collection counts, price range, newest product date, ships-to countries, detected apps (Klaviyo, Yotpo, ' +
+      'Recharge...), and the business email, phone and social links it publishes. Reads the store\'s public ' +
+      '/meta.json, /products.json and contact page; robots.txt respected. $0.003 per Shopify store; ' +
+      'non-Shopify, unreachable and blocked domains are free.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        domains: strList('Domains or store URLs, e.g. ["tentree.com","deathwishcoffee.com"].'),
+        include_contacts: { type: 'boolean', description: 'Read homepage + contact page for emails, phones and socials (default true).' },
+        max_charge_usd: cap,
+      },
+      required: ['domains'],
+    },
+    actor: 'il-open-data~shopify-store-leads',
+    toInput: (a) => ({
+      domains: a.domains,
+      includeContacts: a.include_contacts ?? true,
+      maxResults: a.domains.length,
+    }),
+    maxItems: (a) => a.domains.length,
   },
   {
     name: 'company_jobs',
