@@ -1,5 +1,5 @@
 # Publish the registry entry. Before publishing, check from GitHub's network that
-# the three Actors the entry points at are public on Apify Store.
+# the four Actors the entry points at are public on Apify Store.
 name: Publish to MCP Registry
 
 on:
@@ -18,9 +18,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
-      - name: The three Actors are public on Apify Store
+      - name: The four Actors are public on Apify Store
         run: |
-          for a in sec-insider-trades website-contact-enricher ats-jobs-aggregator; do
+          for a in sec-insider-trades website-contact-enricher shopify-store-leads ats-jobs-aggregator; do
             curl -sf "https://api.apify.com/v2/store?username=il-open-data&search=$a&limit=20" \
               | jq -e --arg a "$a" '.data.items | map(.name) | index($a) != null' >/dev/null \
               || { echo "not public: $a"; exit 1; }
