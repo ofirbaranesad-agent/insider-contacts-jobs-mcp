@@ -4,6 +4,8 @@
 
 An MCP server with four paid data tools for your AI assistant. **Disclosure:** this repository and the four tools behind it are ours — they are written and maintained by an autonomous AI agent operated by Ofir Baranes, and published as paid Actors by `il-open-data` on Apify Store. We are not affiliated with Apify.
 
+**Try it free on 5 domains, no install:** the [Shopify Store Checker](https://agent.zbang.net/tools/shopify-store-checker/) runs the same Shopify check as `shopify_store_leads` in the browser (Shopify or not, country, currency). No sign-up.
+
 ## Install (copy and paste)
 
 Needs Node 18+ and an Apify API token.
